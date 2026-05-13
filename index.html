@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cotard's Syndrome — The Walking Corpse Delusion</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blood: #8B0000;
+    --crimson: #C0392B;
+    --ember: #E74C3C;
+    --bone: #F5ECD7;
+    --ash: #D4C5A9;
+    --charcoal: #1A1A1A;
+    --ink: #111111;
+    --mist: #2C2C2C;
+    --warning: #E67E22;
+    --good: #27AE60;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--bone);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 999;
+    background: rgba(17,17,17,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(139,0,0,0.3);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 62px;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--bone);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-logo span { color: var(--ember); }
+
+  .nav-links {
+    display: flex;
+    gap: 0.2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ash);
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+
+  .nav-links a:hover, .nav-links a.active {
+    color: var(--bone);
+    background: rgba(139,0,0,0.35);
+  }
+
+  .nav-links a.quiz-link {
+    color: var(--ember);
+    border: 1px solid rgba(231,76,60,0.4);
+  }
+
+  .nav-links a.quiz-link:hover {
+    background: rgba(231,76,60,0.15);
+  }
+
+  /* SECTIONS */
+  section {
+    display: none;
+    min-height: 100vh;
+    padding: 100px 2rem 4rem;
+    animation: fadeIn 0.45s ease;
+  }
+
+  section.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .container { max-width: 900px; margin: 0 auto; }
+  .container-wide { max-width: 1100px; margin: 0 auto; }
+
+  /* HERO */
+  #home {
+    padding-top: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 60%, rgba(100,0,0,0.45) 0%, transparent 70%), var(--ink);
+  }
+
+  #home.active { display: flex; }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 80%, rgba(139,0,0,0.15) 0%, transparent 40%),
+      radial-gradient(circle at 80% 20%, rgba(192,57,43,0.1) 0%, transparent 35%);
+  }
+
+  .hero-tag {
+    display: inline-block;
+    padding: 0.3rem 0.9rem;
+    background: rgba(139,0,0,0.3);
+    border: 1px solid rgba(192,57,43,0.5);
+    border-radius: 100px;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ember);
+    margin-bottom: 2rem;
+    animation: slideDown 0.7s ease 0.1s both;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 900;
+    line-height: 1.0;
+    margin-bottom: 1.5rem;
+    animation: slideDown 0.7s ease 0.2s both;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--ember);
+  }
+
+  .hero-subtitle {
+    font-size: 1.05rem;
+    color: var(--ash);
+    max-width: 560px;
+    margin: 0 auto 2.5rem;
+    animation: slideDown 0.7s ease 0.35s both;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    padding: 0.85rem 2.2rem;
+    background: var(--blood);
+    color: var(--bone);
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 6px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.25s;
+    animation: slideDown 0.7s ease 0.5s both;
+  }
+
+  .hero-cta:hover {
+    background: var(--crimson);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(139,0,0,0.5);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    animation: slideDown 0.7s ease 0.6s both;
+  }
+
+  .hero-stat { text-align: center; }
+  .hero-stat .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--ember);
+  }
+  .hero-stat .label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ash);
+  }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTION HEADERS */
+  .section-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ember);
+    margin-bottom: 0.6rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .section-lead {
+    font-size: 1.05rem;
+    color: var(--ash);
+    max-width: 660px;
+    margin-bottom: 3rem;
+  }
+
+  /* CARDS */
+  .card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: all 0.3s;
+  }
+
+  .card:hover {
+    background: rgba(139,0,0,0.15);
+    border-color: rgba(192,57,43,0.4);
+    transform: translateY(-3px);
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--bone);
+  }
+
+  .card p { font-size: 0.92rem; color: var(--ash); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+
+  /* SYMPTOM ACCORDION */
+  .accordion-item {
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 0.7rem;
+    transition: border-color 0.2s;
+  }
+
+  .accordion-item.open {
+    border-color: rgba(192,57,43,0.5);
+  }
+
+  .accordion-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 1.4rem;
+    cursor: pointer;
+    background: rgba(255,255,255,0.03);
+    user-select: none;
+    transition: background 0.2s;
+  }
+
+  .accordion-header:hover { background: rgba(139,0,0,0.12); }
+
+  .accordion-header-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .accordion-icon {
+    width: 36px; height: 36px;
+    background: rgba(139,0,0,0.3);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .accordion-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .accordion-arrow {
+    width: 22px; height: 22px;
+    border: 1.5px solid rgba(255,255,255,0.25);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    transition: transform 0.3s, border-color 0.2s;
+    flex-shrink: 0;
+  }
+
+  .accordion-item.open .accordion-arrow {
+    transform: rotate(180deg);
+    border-color: var(--ember);
+  }
+
+  .accordion-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+    padding: 0 1.4rem;
+    font-size: 0.93rem;
+    color: var(--ash);
+  }
+
+  .accordion-item.open .accordion-body {
+    max-height: 200px;
+    padding: 0.8rem 1.4rem 1.2rem;
+  }
+
+  /* MISCONCEPTIONS */
+  .misconception-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .myth {
+    background: rgba(231,76,60,0.08);
+    border: 1px solid rgba(231,76,60,0.25);
+    border-radius: 10px;
+    padding: 1.2rem;
+  }
+
+  .myth-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ember);
+    margin-bottom: 0.4rem;
+  }
+
+  .myth-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--bone);
+    margin-bottom: 0.6rem;
+  }
+
+  .myth-reality {
+    font-size: 0.86rem;
+    color: var(--ash);
+  }
+
+  /* TREATMENT TABS */
+  .tab-bar {
+    display: flex;
+    gap: 0.4rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding-bottom: 0;
+  }
+
+  .tab-btn {
+    padding: 0.6rem 1.2rem;
+    border: none;
+    background: none;
+    color: var(--ash);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.2s;
+    letter-spacing: 0.04em;
+  }
+
+  .tab-btn.active {
+    color: var(--bone);
+    border-bottom-color: var(--ember);
+  }
+
+  .tab-btn:hover { color: var(--bone); }
+
+  .tab-content { display: none; animation: fadeIn 0.3s ease; }
+  .tab-content.active { display: block; }
+
+  .treatment-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 2rem;
+  }
+
+  .treatment-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .treatment-subtitle {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ember);
+    margin-bottom: 1rem;
+  }
+
+  .treatment-body {
+    font-size: 0.95rem;
+    color: var(--ash);
+    margin-bottom: 1.2rem;
+  }
+
+  .treatment-effects {
+    background: rgba(139,0,0,0.15);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    font-size: 0.88rem;
+  }
+
+  .treatment-effects strong { color: var(--bone); display: block; margin-bottom: 0.3rem; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* HIGHLIGHT BLOCK */
+  .highlight-box {
+    background: rgba(139,0,0,0.15);
+    border-left: 3px solid var(--crimson);
+    border-radius: 0 10px 10px 0;
+    padding: 1.2rem 1.5rem;
+    margin: 2rem 0;
+  }
+
+  .highlight-box p { font-size: 0.95rem; color: var(--ash); }
+
+  /* STAT ROW */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin: 2.5rem 0;
+  }
+
+  .stat-block {
+    text-align: center;
+    padding: 1.5rem;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--ember);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-desc { font-size: 0.82rem; color: var(--ash); line-height: 1.5; }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 2rem; }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--crimson), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding: 0 0 2rem 1.5rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -7px; top: 6px;
+    width: 14px; height: 14px;
+    background: var(--crimson);
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+  }
+
+  .timeline-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ember);
+    margin-bottom: 0.3rem;
+  }
+
+  .timeline-text { font-size: 0.95rem; color: var(--ash); }
+
+  /* CULTURAL */
+  .culture-card {
+    display: flex;
+    gap: 1.2rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 1.4rem;
+    margin-bottom: 1rem;
+    transition: all 0.25s;
+  }
+
+  .culture-card:hover {
+    border-color: rgba(192,57,43,0.35);
+    background: rgba(139,0,0,0.1);
+  }
+
+  .culture-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: rgba(192,57,43,0.4);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 2.5rem;
+  }
+
+  .culture-content-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .culture-content-text { font-size: 0.9rem; color: var(--ash); }
+
+  /* PREVENTION */
+  .prevention-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+  }
+
+  .prevention-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: all 0.25s;
+  }
+
+  .prevention-card:hover {
+    background: rgba(39,174,96,0.08);
+    border-color: rgba(39,174,96,0.3);
+    transform: translateY(-2px);
+  }
+
+  .prevention-icon {
+    font-size: 1.6rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .prevention-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  .prevention-text { font-size: 0.88rem; color: var(--ash); }
+
+  /* REFERENCES */
+  .ref-list { list-style: none; }
+  .ref-list li {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 0.88rem;
+    color: var(--ash);
+  }
+  .ref-list li:last-child { border-bottom: none; }
+  .ref-list strong { color: var(--bone); }
+
+  /* ===== QUIZ ===== */
+  #quiz { padding-top: 100px; }
+
+  .quiz-intro {
+    text-align: center;
+    max-width: 580px;
+    margin: 0 auto 3rem;
+  }
+
+  .quiz-wrap {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .quiz-progress-bar {
+    height: 4px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 4px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+  }
+
+  .quiz-progress-fill {
+    height: 100%;
+    background: var(--crimson);
+    border-radius: 4px;
+    transition: width 0.4s ease;
+  }
+
+  .quiz-q-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ember);
+    margin-bottom: 0.5rem;
+  }
+
+  .quiz-question {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1.8rem;
+    line-height: 1.3;
+  }
+
+  .quiz-options { display: flex; flex-direction: column; gap: 0.7rem; }
+
+  .quiz-option {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.3rem;
+    background: rgba(255,255,255,0.04);
+    border: 1.5px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.95rem;
+  }
+
+  .quiz-option:hover:not(.locked) {
+    background: rgba(139,0,0,0.15);
+    border-color: rgba(192,57,43,0.4);
+  }
+
+  .quiz-option.correct {
+    background: rgba(39,174,96,0.15);
+    border-color: rgba(39,174,96,0.6);
+    color: var(--bone);
+  }
+
+  .quiz-option.wrong {
+    background: rgba(231,76,60,0.12);
+    border-color: rgba(231,76,60,0.5);
+    color: var(--ash);
+    text-decoration: line-through;
+  }
+
+  .option-letter {
+    width: 30px; height: 30px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.07);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+
+  .quiz-option.correct .option-letter { background: rgba(39,174,96,0.4); }
+  .quiz-option.wrong .option-letter { background: rgba(231,76,60,0.3); }
+
+  .quiz-feedback {
+    display: none;
+    margin-top: 1rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 9px;
+    font-size: 0.9rem;
+  }
+
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: rgba(39,174,96,0.15); border: 1px solid rgba(39,174,96,0.3); color: #6fcf97; }
+  .quiz-feedback.nope { background: rgba(231,76,60,0.1); border: 1px solid rgba(231,76,60,0.3); color: #eb9797; }
+
+  .quiz-next-btn {
+    display: none;
+    margin-top: 1.5rem;
+    padding: 0.8rem 1.8rem;
+    background: var(--blood);
+    color: var(--bone);
+    border: none;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.04em;
+  }
+
+  .quiz-next-btn:hover { background: var(--crimson); }
+  .quiz-next-btn.show { display: inline-block; }
+
+  /* RESULTS */
+  .quiz-results {
+    display: none;
+    text-align: center;
+    padding: 2rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    animation: fadeIn 0.5s ease;
+  }
+
+  .quiz-results.show { display: block; }
+
+  .result-score {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--ember);
+    margin: 1rem 0 0.3rem;
+  }
+
+  .result-label { font-size: 0.85rem; color: var(--ash); margin-bottom: 1rem; }
+
+  .result-msg {
+    font-size: 1.05rem;
+    color: var(--ash);
+    max-width: 400px;
+    margin: 0 auto 1.5rem;
+  }
+
+  .result-stars { font-size: 2rem; margin-bottom: 1rem; }
+
+  .quiz-restart {
+    padding: 0.75rem 2rem;
+    background: var(--blood);
+    color: var(--bone);
+    border: none;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .quiz-restart:hover { background: var(--crimson); }
+
+  /* SENSITIVITY BANNER */
+  .sensitivity-banner {
+    background: rgba(139,0,0,0.12);
+    border: 1px solid rgba(192,57,43,0.25);
+    border-radius: 12px;
+    padding: 1.4rem 1.8rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    margin-bottom: 2.5rem;
+  }
+
+  .sensitivity-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; }
+  .sensitivity-text { font-size: 0.9rem; color: var(--ash); }
+  .sensitivity-text strong { color: var(--bone); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.25);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 680px) {
+    .grid-2, .grid-3, .misconception-grid, .prevention-grid, .stat-row { grid-template-columns: 1fr; }
+    .hero-stats { flex-direction: column; gap: 1.5rem; }
+    nav { padding: 0 1rem; }
+    .nav-links a { padding: 0.4rem 0.6rem; font-size: 0.7rem; }
+    section { padding: 90px 1.2rem 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Cotard's <span>Syndrome</span></div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showSection('home')" class="active" id="nav-home">Home</a></li>
+    <li><a href="#" onclick="showSection('overview')" id="nav-overview">Overview</a></li>
+    <li><a href="#" onclick="showSection('symptoms')" id="nav-symptoms">Symptoms</a></li>
+    <li><a href="#" onclick="showSection('treatment')" id="nav-treatment">Treatment</a></li>
+    <li><a href="#" onclick="showSection('culture')" id="nav-culture">Culture</a></li>
+    <li><a href="#" onclick="showSection('prevention')" id="nav-prevention">Prevention</a></li>
+    <li><a href="#" onclick="showSection('quiz')" id="nav-quiz" class="quiz-link">Quiz</a></li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <div class="hero-bg"></div>
+  <div class="hero-tag">Mental Health Awareness</div>
+  <h1 class="hero-title">The <em>Walking</em><br>Corpse Delusion</h1>
+  <p class="hero-subtitle">Cotard's Syndrome is one of the rarest psychiatric conditions ever recorded — a real neurological disorder where a person genuinely believes they are dead, do not exist, or have lost their organs.</p>
+  <button class="hero-cta" onclick="showSection('overview')">Explore the Condition</button>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="num">&lt;200</div>
+      <div class="label">Documented Cases</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">89%</div>
+      <div class="label">Co-occur with Depression</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">All Ages</div>
+      <div class="label">Who Is Affected</div>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="container">
+    <div class="sensitivity-banner">
+      <div class="sensitivity-icon">🧠</div>
+      <div class="sensitivity-text"><strong>Sensitivity Note:</strong> This page discusses a serious psychiatric condition. The people who experience Cotard's Syndrome are not pretending or seeking attention. These are real, medically documented delusions caused by changes in how the brain works. Empathy and education are the most powerful tools we have.</div>
+    </div>
+
+    <div class="section-eyebrow">What Is It?</div>
+    <h2 class="section-title">Cotard's Syndrome</h2>
+    <p class="section-lead">Cotard's Syndrome is a rare psychiatric condition — classified within the spectrum of psychotic disorders and delusional disorders — where a person holds the unshakeable belief that they are dead, that they do not exist, or that their body or internal organs are missing or have decayed.</p>
+
+    <div class="highlight-box">
+      <p>This condition was first documented by French neurologist Jules Cotard in 1880, who described a patient who believed she had no brain, no nerves, and no need for food. He called it <em>le délire de négation</em> — "the delirium of negation."</p>
+    </div>
+
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:1.2rem;margin-top:2rem;">Classification</h3>
+    <p style="color:var(--ash);margin-bottom:1.5rem;font-size:0.95rem;">Cotard's Syndrome does not have its own standalone category in the DSM-5 (the main diagnostic guide used by psychiatrists). It is considered a <strong style="color:var(--bone)">delusional disorder</strong> with psychotic features, and almost always appears alongside another condition — most commonly severe major depression, schizophrenia, bipolar disorder, or a neurological illness. It belongs to the broader category of psychotic and mood disorders.</p>
+
+    <div class="stat-row">
+      <div class="stat-block">
+        <div class="stat-num">&lt;200</div>
+        <div class="stat-desc">Formally documented cases worldwide — making it one of the rarest psychiatric conditions ever recorded</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num">89%</div>
+        <div class="stat-desc">Of all documented cases involve severe, debilitating depression as a co-existing condition (Debruyne et al., 2009)</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num">All Ages</div>
+        <div class="stat-desc">Most common in adults but documented in adolescents too. Slightly higher rates reported in females</div>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:1.2rem;">What Causes It?</h3>
+    <p style="color:var(--ash);margin-bottom:1.5rem;font-size:0.95rem;">There is no single cause. Cotard's emerges from a mix of biological, neurological, and psychological factors.</p>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-title">🧬 Biological</div>
+        <p>Brain dysfunction in self-awareness regions, abnormalities in the frontal and parietal lobes, and disrupted neural connectivity are all observed in patients.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">⚡ Neurological</div>
+        <p>Traumatic brain injury, dementia, epilepsy, and seizure disorders have all been linked to the onset of Cotard's symptoms (Young et al., 1992).</p>
+      </div>
+      <div class="card">
+        <div class="card-title">💭 Psychological</div>
+        <p>Severe treatment-resistant depression, extreme psychological trauma, and psychotic episodes are among the psychological triggers most commonly associated.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SYMPTOMS -->
+<section id="symptoms">
+  <div class="container">
+    <div class="section-eyebrow">Clinical Picture</div>
+    <h2 class="section-title">Symptoms & Warning Signs</h2>
+    <p class="section-lead">Understanding what Cotard's looks like — and what it doesn't — is the first step toward helping someone who may be experiencing it. Click each symptom to learn more.</p>
+
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:1rem;color:var(--ash);">Key Symptoms <span style="font-size:0.8rem;font-weight:400;">(click to expand)</span></h3>
+
+    <div id="accordion-list">
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <div class="accordion-header-left">
+            <div class="accordion-icon">👻</div>
+            <div class="accordion-title">Belief of Being Dead or Non-Existent</div>
+          </div>
+          <div class="accordion-arrow">▾</div>
+        </div>
+        <div class="accordion-body">A person with Cotard's firmly and sincerely believes that they are dead, that they have ceased to exist, or that they are in some in-between state. This is not a metaphor or a figure of speech — they experience it as an absolute truth. This delusion is resistant to logic, evidence, or reassurance.</div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <div class="accordion-header-left">
+            <div class="accordion-icon">🫀</div>
+            <div class="accordion-title">Denial of Body Parts or Organs</div>
+          </div>
+          <div class="accordion-arrow">▾</div>
+        </div>
+        <div class="accordion-body">Patients often believe that their internal organs — heart, stomach, liver — are missing, have rotted away, or no longer function. Some believe their limbs or entire body has decomposed. This causes extreme distress and is directly tied to the neurological disruption in the brain's body-mapping regions.</div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <div class="accordion-header-left">
+            <div class="accordion-icon">💔</div>
+            <div class="accordion-title">Severe Depression & Emotional Numbness</div>
+          </div>
+          <div class="accordion-arrow">▾</div>
+        </div>
+        <div class="accordion-body">Deep emotional numbness and profound, unrelenting hopelessness are almost universal features. A person feels completely disconnected from themselves and from the world. Up to 89% of all documented cases have co-existing severe depression (Debruyne et al., 2009).</div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <div class="accordion-header-left">
+            <div class="accordion-icon">🚫</div>
+            <div class="accordion-title">Refusal to Eat or Drink</div>
+          </div>
+          <div class="accordion-arrow">▾</div>
+        </div>
+        <div class="accordion-body">Because the person believes they are already dead or that their body no longer needs nourishment, they may stop eating and drinking entirely. This leads to dangerous malnutrition and dehydration, creating a direct and serious risk to physical health.</div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <div class="accordion-header-left">
+            <div class="accordion-icon">🧍</div>
+            <div class="accordion-title">Social Withdrawal</div>
+          </div>
+          <div class="accordion-arrow">▾</div>
+        </div>
+        <div class="accordion-body">Complete isolation from family, friends, and society is a defining feature. Since the person believes they do not exist or are dead, human connection feels irrelevant or impossible to them. This severe withdrawal further worsens their mental and physical condition.</div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <div class="accordion-header-left">
+            <div class="accordion-icon">∞</div>
+            <div class="accordion-title">Belief of Immortality (Rare)</div>
+          </div>
+          <div class="accordion-arrow">▾</div>
+        </div>
+        <div class="accordion-body">In some unusual cases, the delusion inverts — the person believes they cannot die despite being "already dead." This paradox reflects the confused relationship between self-perception and reality caused by the condition (Young & Leafhead, 1996).</div>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;margin:2.5rem 0 1rem;">Warning Signs to Watch For</h3>
+    <div class="grid-2" style="margin-bottom:2.5rem;">
+      <div class="card">
+        <div class="card-title">Saying they are "dead"</div>
+        <p>Verbal statements about not existing, being deceased, or their body being gone. These should always be taken seriously — not dismissed as dramatic language.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Extreme hopelessness</div>
+        <p>A pervasive sense that nothing matters and nothing can change. This goes far beyond ordinary sadness and reflects a fundamental detachment from reality.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Refusing food or self-care</div>
+        <p>Actively rejecting food, water, hygiene, and basic self-maintenance without a clear reason, believing these acts are pointless.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Emotional detachment</div>
+        <p>A complete disconnection from feelings, surroundings, loved ones, and experiences that previously brought meaning. The world may feel fake or distant (Ramachandran & Blakeslee, 1998).</p>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:1.2rem;">Common Misconceptions</h3>
+    <div class="misconception-grid">
+      <div class="myth">
+        <div class="myth-label">❌ Misconception</div>
+        <div class="myth-text">"They're just exaggerating"</div>
+        <div class="myth-reality">These are genuine neurological delusions — not performances. The brain is producing beliefs the person cannot control or choose to stop.</div>
+      </div>
+      <div class="myth">
+        <div class="myth-label">❌ Misconception</div>
+        <div class="myth-text">"It's just severe depression"</div>
+        <div class="myth-reality">While depression is almost always present, Cotard's involves full psychotic features that go far beyond what depression alone causes.</div>
+      </div>
+      <div class="myth">
+        <div class="myth-label">❌ Misconception</div>
+        <div class="myth-text">"They know it isn't real"</div>
+        <div class="myth-reality">By definition, delusions cannot be reasoned away. The person fully and genuinely believes what they are experiencing — no amount of logic can override it.</div>
+      </div>
+      <div class="myth">
+        <div class="myth-label">❌ Misconception</div>
+        <div class="myth-text">"It only affects unstable people"</div>
+        <div class="myth-reality">Cotard's can emerge following brain injury, epilepsy, or other medical conditions. It is not a sign of moral weakness or personal failure.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TREATMENT -->
+<section id="treatment">
+  <div class="container">
+    <div class="section-eyebrow">Recovery & Care</div>
+    <h2 class="section-title">Treatment Options</h2>
+    <p class="section-lead">Cotard's Syndrome is a serious condition — but it is treatable, especially when identified early. A combination of approaches is almost always needed, and outcomes vary depending on the cause and how quickly treatment begins.</p>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="showTab('med')">Medication</button>
+      <button class="tab-btn" onclick="showTab('cbt')">CBT Therapy</button>
+      <button class="tab-btn" onclick="showTab('psycho')">Psychoanalytic Therapy</button>
+      <button class="tab-btn" onclick="showTab('ect')">ECT</button>
+      <button class="tab-btn" onclick="showTab('prognosis')">Prognosis</button>
+    </div>
+
+    <div id="tab-med" class="tab-content active">
+      <div class="treatment-card">
+        <div class="treatment-subtitle">Biological Treatment Option</div>
+        <div class="treatment-title">Antidepressants & Antipsychotics</div>
+        <div class="treatment-body">Medication is usually the first line of treatment for Cotard's Syndrome. Antidepressants (such as SSRIs or SNRIs) target the severe depression that almost always underlies the condition. Antipsychotic medications work to reduce the delusional thinking by targeting dopamine pathways in the brain — the neurotransmitter system most linked to psychotic symptoms. Together, these two types of medication address both the mood and the psychotic aspects of the condition.</div>
+        <div class="treatment-effects">
+          <strong>Important Considerations</strong>
+          Medication side effects can include nausea, weight changes, sleep disruption, and in rare cases increased anxiety in early treatment. Response time varies — antidepressants may take 2–6 weeks to show full effect. Regular psychiatric monitoring is essential to adjust dosage and combination as needed.
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-cbt" class="tab-content">
+      <div class="treatment-card">
+        <div class="treatment-subtitle">Counselling Therapy</div>
+        <div class="treatment-title">Cognitive Behavioural Therapy (CBT)</div>
+        <div class="treatment-body">CBT is one of the most commonly used psychological therapies for Cotard's Syndrome. The approach focuses on identifying distorted thought patterns and helping the patient gradually challenge and reframe them. In CBT, a therapist works with the patient to notice when their thoughts diverge from reality and to build alternative, healthier ways of understanding themselves and the world. For Cotard's specifically, CBT can help patients slowly rebuild a realistic sense of self and re-engage with their own existence. It also addresses the severe depression that usually accompanies the syndrome, teaching coping strategies that reduce emotional numbness and hopelessness.</div>
+        <div class="treatment-effects">
+          <strong>Why it works</strong>
+          CBT is evidence-based and has strong research support for both depression and psychotic conditions. It is collaborative, goal-focused, and builds practical skills the patient keeps long after therapy ends.
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-psycho" class="tab-content">
+      <div class="treatment-card">
+        <div class="treatment-subtitle">Counselling Therapy</div>
+        <div class="treatment-title">Psychoanalytic / Psychodynamic Therapy</div>
+        <div class="treatment-body">Psychoanalytic therapy explores how unconscious processes, unresolved conflicts, and past experiences — particularly trauma — contribute to the development of severe psychiatric symptoms. In the context of Cotard's Syndrome, a psychoanalytic therapist would work deeply with the patient to explore what psychological wounds or extreme stress may have contributed to the complete detachment from self that characterises the condition. This approach is especially relevant in cases where Cotard's developed following major trauma or long-term psychological suffering. Sessions focus on talking through memories, emotions, and relationships to process what has been repressed or avoided.</div>
+        <div class="treatment-effects">
+          <strong>Insight gained</strong>
+          This therapy helps patients understand the root causes behind their detachment. Progress may be slower than CBT, but the depth of self-understanding developed can be important for long-term recovery.
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-ect" class="tab-content">
+      <div class="treatment-card">
+        <div class="treatment-subtitle">Biological Treatment — Severe Cases</div>
+        <div class="treatment-title">Electroconvulsive Therapy (ECT)</div>
+        <div class="treatment-body">Electroconvulsive Therapy involves delivering a carefully controlled electrical current to the brain under general anaesthesia to produce a brief seizure. Despite its dramatic reputation, ECT is a well-established and safe medical procedure used for the most severe and treatment-resistant psychiatric cases. For Cotard's Syndrome, ECT is typically reserved for patients who have not responded to medication or who are in immediate danger due to self-starvation or severe self-neglect. Research has shown significant effectiveness — in several documented case studies, patients experienced substantial improvement or full remission after ECT (Medda et al., 2015).</div>
+        <div class="treatment-effects">
+          <strong>Side Effects</strong>
+          Temporary memory difficulties (particularly around the time of treatment), headache, muscle aches, and confusion immediately after sessions. These effects are typically short-lived. ECT is always conducted in a hospital under full medical supervision.
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-prognosis" class="tab-content">
+      <div class="treatment-card">
+        <div class="treatment-subtitle">Outlook</div>
+        <div class="treatment-title">Prognosis for Recovery</div>
+        <div class="treatment-body">The outlook for Cotard's Syndrome varies significantly depending on the underlying cause and how quickly treatment is started. For patients whose Cotard's is linked to treatable depression or a reversible neurological event, early intervention with medication and therapy can lead to complete recovery and return to normal daily life. For patients where Cotard's is connected to a chronic condition such as schizophrenia or ongoing dementia, long-term psychiatric management is typically required. Strong support systems — from family, mental health professionals, and community — significantly improve both recovery chances and quality of life.</div>
+        <div class="treatment-effects">
+          <strong>Key message</strong>
+          Early identification is the single most important factor in improving outcomes. The longer delusions go untreated, the more difficult they become to address.
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="margin-top:2.5rem;">
+      <p><strong style="color:var(--bone)">Impact on Daily Life:</strong> Cotard's Syndrome affects every area of a person's life — relationships, physical health, work, and emotional wellbeing. Refusal to eat causes life-threatening malnutrition. Social withdrawal severs bonds with loved ones. The experience of genuinely believing oneself to be dead is, for the person living it, profoundly distressing even when they cannot fully communicate that suffering.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CULTURE -->
+<section id="culture">
+  <div class="container">
+    <div class="section-eyebrow">Broader Context</div>
+    <h2 class="section-title">Cultural & Ethnic Context</h2>
+    <p class="section-lead">Mental health does not exist in a vacuum. Culture, family, religion, and access to healthcare all shape how Cotard's Syndrome is recognised, understood, and treated — and they directly affect whether someone receives help in time.</p>
+
+    <div style="margin-bottom:2.5rem;">
+      <div class="culture-card">
+        <div class="culture-num">01</div>
+        <div>
+          <div class="culture-content-title">Spiritual & Religious Interpretation</div>
+          <div class="culture-content-text">In many cultures, the symptoms of Cotard's — believing one is dead, seeing the body as decayed, feeling disconnected from reality — are interpreted as spiritual possession, divine punishment, or communication with the dead. This leads families to seek religious intervention rather than psychiatric care, causing significant and dangerous delays in diagnosis and treatment.</div>
+        </div>
+      </div>
+      <div class="culture-card">
+        <div class="culture-num">02</div>
+        <div>
+          <div class="culture-content-title">Mental Health Stigma</div>
+          <div class="culture-content-text">In many communities globally, mental illness carries heavy stigma. Families may hide or deny symptoms to avoid social judgment — meaning the person suffering never reaches a mental health professional. Cultural pressure to "manage within the family" is a known factor that leads to premature or complete termination of psychiatric treatment (American Psychiatric Association, 2013).</div>
+        </div>
+      </div>
+      <div class="culture-card">
+        <div class="culture-num">03</div>
+        <div>
+          <div class="culture-content-title">Family Belief Systems</div>
+          <div class="culture-content-text">A family's general attitude toward mental health shapes everything. If family members do not believe mental illness is real, they may minimise the person's symptoms, discourage medication, or pressure the person to "think positively" — all of which directly interfere with recovery. Family involvement in treatment, when it is supportive and informed, greatly improves outcomes.</div>
+        </div>
+      </div>
+      <div class="culture-card">
+        <div class="culture-num">04</div>
+        <div>
+          <div class="culture-content-title">Healthcare Access & Infrastructure</div>
+          <div class="culture-content-text">Access to qualified psychiatric care varies enormously by region, country, and socioeconomic background. In low-income areas and developing nations, there may be no psychiatrists available at all, let alone specialists familiar with rare conditions like Cotard's. Even in wealthier countries, cost and language barriers can prevent timely access. Because Cotard's is so rare, many general practitioners will never encounter a case — making specialist access critical.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <p>Cultural competence in psychiatric care means recognising these barriers and actively working to overcome them. A diagnosis or treatment plan that ignores a patient's cultural and family context is less likely to succeed. The American Psychiatric Association (2013) now formally includes cultural context as a core component of psychiatric diagnosis.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PREVENTION -->
+<section id="prevention">
+  <div class="container">
+    <div class="section-eyebrow">What Can We Do?</div>
+    <h2 class="section-title">Prevention & Resilience</h2>
+    <p class="section-lead">Because Cotard's Syndrome is so rare and almost always secondary to another condition, there is currently little research on direct prevention strategies for the syndrome itself. However, preventing and treating the underlying conditions — and building broader mental health resilience — is the most evidence-based approach we have.</p>
+
+    <div class="highlight-box">
+      <p><strong style="color:var(--ember);">Important note:</strong> The strategies below are based on evidence for preventing severe depression, psychosis, and reducing neurological harm — the main pathways through which Cotard's develops. They are not specific to Cotard's alone, as its rarity means direct prevention research does not yet exist.</p>
+    </div>
+
+    <div class="prevention-grid" style="margin-top:2rem;">
+      <div class="prevention-card">
+        <div class="prevention-icon">🏥</div>
+        <div class="prevention-title">Early Mental Health Intervention</div>
+        <div class="prevention-text">Research consistently shows that early treatment of severe depression and psychotic disorders reduces the risk of those conditions progressing to more severe states. Access to therapy and medication before a crisis occurs is the most powerful prevention tool available.</div>
+      </div>
+      <div class="prevention-card">
+        <div class="prevention-icon">🧠</div>
+        <div class="prevention-title">Neurological Monitoring</div>
+        <div class="prevention-text">Since Cotard's can arise after traumatic brain injury, epilepsy, or dementia, close psychiatric monitoring of patients with these conditions — particularly watching for early signs of detachment or delusional thinking — allows for much earlier diagnosis and intervention.</div>
+      </div>
+      <div class="prevention-card">
+        <div class="prevention-icon">🤝</div>
+        <div class="prevention-title">Strong Social Support Networks</div>
+        <div class="prevention-text">Social connection is one of the most well-documented protective factors against severe mental illness. Supportive family environments, community belonging, and open conversations about mental health all build resilience. Isolation, by contrast, is a risk factor for the kind of severe depression that can precede Cotard's.</div>
+      </div>
+      <div class="prevention-card">
+        <div class="prevention-icon">📚</div>
+        <div class="prevention-title">Mental Health Literacy & Education</div>
+        <div class="prevention-text">Teaching people — especially families — to recognise early warning signs of psychotic and depressive conditions reduces delay in seeking help. Awareness campaigns and school-based education are evidence-supported approaches to improving mental health literacy in communities.</div>
+      </div>
+      <div class="prevention-card">
+        <div class="prevention-icon">💊</div>
+        <div class="prevention-title">Medication Adherence Support</div>
+        <div class="prevention-text">Many relapses of severe psychiatric conditions occur when patients stop taking medication, often due to side effects or stigma. Structured support systems — including regular check-ins, family involvement, and psychoeducation — improve adherence and reduce risk of relapse.</div>
+      </div>
+      <div class="prevention-card">
+        <div class="prevention-icon">🌍</div>
+        <div class="prevention-title">Addressing Structural Barriers</div>
+        <div class="prevention-text">Reducing stigma, improving access to affordable psychiatric care, and training more mental health professionals are long-term systemic strategies that improve outcomes for all rare and severe psychiatric conditions — including Cotard's.</div>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;margin:2.5rem 0 1.2rem;">References</h3>
+    <ul class="ref-list">
+      <li><strong>American Psychiatric Association.</strong> (2013). <em>Diagnostic and Statistical Manual of Mental Disorders</em> (5th ed.). APA Publishing.</li>
+      <li><strong>Debruyne, H., et al.</strong> (2009). Cotard's syndrome: A review. <em>Current Psychiatry Reports, 11</em>(3), 197–202.</li>
+      <li><strong>Medda, P., et al.</strong> (2015). Electroconvulsive therapy in Cotard's syndrome. <em>Journal of ECT, 31</em>(3), 200–203.</li>
+      <li><strong>Ramachandran, V. S., & Blakeslee, S.</strong> (1998). <em>Phantoms in the Brain: Probing the Mysteries of the Human Mind.</em> William Morrow.</li>
+      <li><strong>Young, A. W., & Leafhead, K. M.</strong> (1996). Betwixt life and death. In P. W. Halligan & J. C. Marshall (Eds.), <em>Method in Madness.</em> Psychology Press.</li>
+      <li><strong>Young, A. W., et al.</strong> (1992). Cotard delusion after brain injury. <em>Psychological Medicine, 22</em>(3), 799–804.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="container">
+    <div class="quiz-intro">
+      <div class="section-eyebrow">Test Your Knowledge</div>
+      <h2 class="section-title">Awareness Quiz</h2>
+      <p style="color:var(--ash);font-size:0.95rem;">8 multiple-choice questions on Cotard's Syndrome. See how much you've learned about this rare and important condition.</p>
+    </div>
+
+    <div class="quiz-wrap">
+      <div id="quiz-container">
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="quiz-progress" style="width:0%"></div>
+        </div>
+        <div class="quiz-q-label" id="quiz-q-label">Question 1 of 8</div>
+        <div class="quiz-question" id="quiz-question"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback"></div>
+        <button class="quiz-next-btn" id="quiz-next" onclick="nextQuestion()">Next Question →</button>
+      </div>
+
+      <div class="quiz-results" id="quiz-results">
+        <div style="font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--ember);">Your Result</div>
+        <div class="result-stars" id="result-stars"></div>
+        <div class="result-score" id="result-score"></div>
+        <div class="result-label">out of 8 correct</div>
+        <div class="result-msg" id="result-msg"></div>
+        <button class="quiz-restart" onclick="restartQuiz()">Try Again</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Cotard's Syndrome Awareness Campaign &nbsp;·&nbsp; By Maximillian Gomez &nbsp;·&nbsp; Psychology & Neuroscience</p>
+  <p style="margin-top:0.4rem;">Information sourced from peer-reviewed literature. This page is for educational purposes only.</p>
+</footer>
+
+<script>
+// ===== NAVIGATION =====
+function showSection(id) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById('nav-' + id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ===== ACCORDION =====
+function toggleAccordion(header) {
+  const item = header.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// ===== TREATMENT TABS =====
+function showTab(id) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ===== QUIZ =====
+const questions = [
+  {
+    q: "What is the core belief that defines Cotard's Syndrome?",
+    options: ["A fear of enclosed spaces", "The belief that one is dead or does not exist", "A compulsion to repeat certain actions", "An extreme fear of death"],
+    answer: 1,
+    explanation: "Cotard's Syndrome is defined by the delusional belief that the person is dead, does not exist, or that their body has decayed."
+  },
+  {
+    q: "Approximately how many cases of Cotard's Syndrome have ever been formally documented worldwide?",
+    options: ["Over 10,000", "Around 2,000", "Fewer than 200", "Exactly 500"],
+    answer: 2,
+    explanation: "Fewer than 200 cases have been formally recorded, making Cotard's one of the rarest psychiatric conditions known to medicine (Debruyne et al., 2009)."
+  },
+  {
+    q: "Which of the following correctly describes Cotard's Syndrome in terms of classification?",
+    options: ["It is a standalone diagnosis in the DSM-5", "It is classified as an anxiety disorder", "It is a delusional disorder with psychotic features, usually co-occurring with another condition", "It is a type of personality disorder"],
+    answer: 2,
+    explanation: "Cotard's does not have its own DSM-5 category. It is a delusional disorder and almost always appears alongside severe depression, schizophrenia, or a neurological illness."
+  },
+  {
+    q: "What percentage of documented Cotard's cases involve severe depression as a co-occurring condition?",
+    options: ["Around 20%", "About 50%", "Up to 89%", "Nearly 100%"],
+    answer: 2,
+    explanation: "Up to 89% of all documented cases of Cotard's Syndrome involve severe, debilitating depression as a co-existing condition (Debruyne et al., 2009)."
+  },
+  {
+    q: "Which of these is a common misconception about Cotard's Syndrome?",
+    options: ["It affects brain function", "Patients are 'just exaggerating' or know the delusion isn't real", "It can occur after traumatic brain injury", "It is treated with a combination of approaches"],
+    answer: 1,
+    explanation: "A key misconception is that patients know their beliefs aren't real. Delusions, by definition, cannot be reasoned away — the person genuinely and fully believes what they experience."
+  },
+  {
+    q: "What is Electroconvulsive Therapy (ECT) typically reserved for in cases of Cotard's Syndrome?",
+    options: ["All newly diagnosed patients", "Patients who dislike taking medication", "The most severe, treatment-resistant cases where other treatments have failed", "Patients under the age of 18"],
+    answer: 2,
+    explanation: "ECT is reserved for the most severe cases and has shown significant effectiveness when medication and therapy have not worked (Medda et al., 2015)."
+  },
+  {
+    q: "How can cultural factors negatively affect a person with Cotard's Syndrome?",
+    options: ["Culture never affects mental health treatment", "Family stigma and spiritual interpretations can delay psychiatric care", "Cultural factors only improve mental health outcomes", "Having a strong culture prevents all mental illness"],
+    answer: 1,
+    explanation: "Stigma, spiritual interpretation of symptoms, and lack of healthcare access are cultural factors that can delay or prevent proper diagnosis and treatment."
+  },
+  {
+    q: "Which two therapies, drawn from the listed counselling methods, are most appropriate for Cotard's Syndrome?",
+    options: ["Art therapy and music therapy", "Cognitive Behavioural Therapy (CBT) and psychoanalytic/psychodynamic therapy", "Hypnotherapy and dance therapy", "Medication only — talk therapy is not used"],
+    answer: 1,
+    explanation: "CBT helps patients challenge distorted thinking and rebuild a sense of self, while psychoanalytic therapy explores unconscious conflicts and trauma that may underlie the condition."
+  }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function loadQuestion() {
+  const q = questions[current];
+  document.getElementById('quiz-q-label').textContent = `Question ${current + 1} of ${questions.length}`;
+  document.getElementById('quiz-question').textContent = q.q;
+  document.getElementById('quiz-progress').style.width = `${(current / questions.length) * 100}%`;
+
+  const letters = ['A', 'B', 'C', 'D'];
+  const optionsEl = document.getElementById('quiz-options');
+  optionsEl.innerHTML = '';
+
+  q.options.forEach((opt, i) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-option';
+    div.innerHTML = `<div class="option-letter">${letters[i]}</div><span>${opt}</span>`;
+    div.onclick = () => selectAnswer(i, div);
+    optionsEl.appendChild(div);
+  });
+
+  document.getElementById('quiz-feedback').className = 'quiz-feedback';
+  document.getElementById('quiz-feedback').textContent = '';
+  document.getElementById('quiz-next').classList.remove('show');
+  answered = false;
+}
+
+function selectAnswer(idx, el) {
+  if (answered) return;
+  answered = true;
+
+  const q = questions[current];
+  const opts = document.querySelectorAll('.quiz-option');
+
+  opts.forEach(o => o.classList.add('locked'));
+
+  const fb = document.getElementById('quiz-feedback');
+
+  if (idx === q.answer) {
+    el.classList.add('correct');
+    score++;
+    fb.textContent = '✓ Correct! ' + q.explanation;
+    fb.className = 'quiz-feedback show ok';
+  } else {
+    el.classList.add('wrong');
+    opts[q.answer].classList.add('correct');
+    fb.textContent = '✗ Not quite. ' + q.explanation;
+    fb.className = 'quiz-feedback show nope';
+  }
+
+  const nextBtn = document.getElementById('quiz-next');
+  nextBtn.textContent = current < questions.length - 1 ? 'Next Question →' : 'See Results';
+  nextBtn.classList.add('show');
+}
+
+function nextQuestion() {
+  current++;
+  if (current < questions.length) {
+    loadQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function showResults() {
+  document.getElementById('quiz-container').style.display = 'none';
+  const results = document.getElementById('quiz-results');
+  results.classList.add('show');
+
+  document.getElementById('result-score').textContent = score;
+  document.getElementById('quiz-progress').style.width = '100%';
+
+  let stars = '';
+  let msg = '';
+  if (score >= 7) { stars = '⭐⭐⭐'; msg = 'Outstanding! You have an excellent understanding of Cotard\'s Syndrome. You\'re well equipped to help raise awareness.'; }
+  else if (score >= 5) { stars = '⭐⭐'; msg = 'Good work! You understand the key ideas. Review the sections on treatment and symptoms to strengthen your knowledge further.'; }
+  else if (score >= 3) { stars = '⭐'; msg = 'A solid start. Exploring the Overview and Treatment sections will help fill in the gaps.'; }
+  else { stars = '💀'; msg = 'Keep learning — this is a complex topic! Explore all the sections and try the quiz again.'; }
+
+  document.getElementById('result-stars').textContent = stars;
+  document.getElementById('result-msg').textContent = msg;
+}
+
+function restartQuiz() {
+  current = 0;
+  score = 0;
+  answered = false;
+  document.getElementById('quiz-results').classList.remove('show');
+  document.getElementById('quiz-container').style.display = 'block';
+  loadQuestion();
+}
+
+// init quiz
+loadQuestion();
+</script>
+
+</body>
+</html>
